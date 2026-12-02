@@ -15,7 +15,7 @@ def load_health() -> dict[str, str]:
 
 
 @app.get("/hello/{name}")
-def load_name(name : str = Query(min_length=1, max_length=50)) -> dict[str, str]:
+def load_name(name : str = Path(min_length=1, max_length=50)) -> dict[str, str]:
     return {"message": f"Hello, {name}"}
 
 @app.get("/greet")
@@ -36,7 +36,7 @@ def get_square(number: int = Path(ge=1, le=1000)) -> int:
 
 
 @app.get("/info")
-def get_info() -> dict[str, str]:
+def get_info() -> dict:
     response =  {"app": "Day 1 API",
 "version": "1.0.0", "endpoints": ["/", "/health", "/hello/{name}", "/greet",
 "/square/{number}", "/info"]}

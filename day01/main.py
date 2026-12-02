@@ -30,7 +30,7 @@ def load_greeting(
     
 
 @app.get("/square/{number}")
-def get_square(number: int = Path(ge=1, le=1000)) -> int:
+def get_square(number: int = Path(ge=1, le=1000)) -> dict[str, num]:
     square = number**2
     return {"number":   number, "square": square}
 

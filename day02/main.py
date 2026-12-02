@@ -18,7 +18,7 @@ def create_compounds(compound: CreateCompound) -> OutCompound:
         id=len(compounds) + 1,
         name=compound.name,
         formula=compound.formula,
-        mol_weight=compound.mol_weight,
+        molecular_weight=compound.molecular_weight,
         smiles=compound.smiles,
         tags=compound.tags,
     )
